@@ -235,7 +235,7 @@ useEffect(() => {
   // Si la geolocalizacion del dispositivo esta activada detecta la ubicacion del usuario
   function geo() {
     if (!('geolocation' in navigator)) {
-      console.log('la geolocalizacion esta desactivada')
+      console.log('la geolocalizacion esta desactivada')     
       
     }
 
@@ -334,6 +334,11 @@ useEffect(() => {
 
   if (error) {
       console.log("Error geo, No esta activa la funcion en el navegador");
+
+      if(isGeo){
+        //console.log('el boton de geo esta activado')
+        geo()
+      }
   }
 
   if (isLoader) {
