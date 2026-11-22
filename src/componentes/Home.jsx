@@ -11,6 +11,7 @@ import { LiaCoffeeSolid } from "react-icons/lia";
 import { MdOutlineLocalPhone } from "react-icons/md";
 import { GrLocationPin } from "react-icons/gr";
 import { MdOutlineLocationOn } from "react-icons/md";
+import { MdOutlineLocationOff } from "react-icons/md";
 
 import Alamanaque from "./Almanaque.jsx"
 import AlmanaqueDia from './AlmanaqueDia';
@@ -231,9 +232,9 @@ useEffect(() => {
     }
   };
 
-  // Sila geolocalizacion del dispositivo esta activada detecta la ubicacion del usuario
+  // Si la geolocalizacion del dispositivo esta activada detecta la ubicacion del usuario
   function geo() {
-    if (!'geolocation' in navigator) {
+    if (!('geolocation' in navigator)) {
       console.log('la geolocalizacion esta desactivada')
       
     }
@@ -332,7 +333,7 @@ useEffect(() => {
   }, [calendario, day, month, year, horaActual, ubication, lat1, lon1, isEarlyMorning]);
 
   if (error) {
-      console.log("Error geo, pero sigo mostrando la app");
+      console.log("Error geo, No esta activa la funcion en el navegador");
   }
 
   if (isLoader) {
@@ -390,6 +391,13 @@ useEffect(() => {
         <img src='./iconoCruzFarmaciaBlanca.png' alt='Imagen logo' />
         <h1>Farmacias de Turno SN</h1>
 
+        <div
+          className='geo-indicador'
+        >
+          { /* Si la geolocalizacion esta activada muestra el cartel de activado */}
+          { !isGeo ? <MdOutlineLocationOff color="#F87171" /> : <MdOutlineLocationOn color="#22C55E" /> }
+        </div>
+
         <motion.button          
           type='button'          
            animate={{
@@ -409,13 +417,25 @@ useEffect(() => {
           >
           { !isMenu ? <MdMenu /> : <IoMdClose />}
         </motion.button>
+
         <motion.button
           title='Apoya este proyecto'
           type='button'
           onClick={() => { setIsApoyar(!isApoyar)}}
           className='btn-cafecito'
+          
+          animate={{
+            color:["#22C55E", "#16A34A", "#edf1ef", "#16A34A", "#22C55E"],
+            filter: [ "drop-shadow(0 0 5px #22C55E)", "drop-shadow(0 0 15px #22C55E)","drop-shadow(0 0 5px #22C55E)" ]
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+             rotate: { duration: 0.15 }
+          }}          
           whileHover={{
-            rotate: -50  
+            rotate: -50,
+             transition: { duration: 0.1 }
           } }
           >
             <LiaCoffeeSolid />

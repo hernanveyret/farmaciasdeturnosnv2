@@ -57,6 +57,16 @@ header h1 {
     cursor: pointer;
 }
 
+.geo-indicador {
+    position: absolute;
+    right: 105px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+}
+
 main {
     flex: 1;
     display: flex;
