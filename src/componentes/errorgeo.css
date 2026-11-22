@@ -1,0 +1,26 @@
+.contenedorerrorGeo {
+  background-color: red;
+  position: relative;
+  width: 100%;
+}
+
+.contenedorerrorGeo button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: none;
+  border: none;
+
+}
+.titulo-errorGeo {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  color: white;
+}
+
+.contenedorerrorGeo div {
+padding: 10px;
+font-size: 14px;
+color: white;
+}

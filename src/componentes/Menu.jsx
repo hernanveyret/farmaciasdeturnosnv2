@@ -76,7 +76,10 @@ const Menu = ({
         <button
           type='button'
           className='btn-menu-active'
-          onClick={() => { setModoTema(!modoTema)}}
+          onClick={() => { 
+            setModoTema(!modoTema)
+            setIsMenu(false)
+          }}
         >
           { modoTema ? <IoMoonOutline /> : <GoSun /> }
           <p>Tema</p>
@@ -85,7 +88,11 @@ const Menu = ({
         <button
           type='buton'
           className='btn-menu-active'
-          onClick={() => { setIsTipoDeAlmanaque(!isTipoDeAlmanaque)}}
+          onClick={() => { 
+            setIsTipoDeAlmanaque(!isTipoDeAlmanaque)
+            setIsMenu(false)
+          }
+          }
         >
           { isTipoDeAlmanaque ? <CiCalendarDate /> : <IoCalendarOutline /> }
           <p>Tipo de almanaque</p>
@@ -96,6 +103,7 @@ const Menu = ({
           onClick={() => { 
             setIsGeo(!isGeo)
             setUbication(!ubication)
+            setIsMenu(false)
           }}
         >
           { isGeo ? <MdOutlineLocationOff /> : <MdOutlineLocationOn /> }
@@ -104,7 +112,10 @@ const Menu = ({
         <button
           type='button'
           className='btn-menu-active'
-          onClick={() => copiarLink()}
+          onClick={() => {
+            copiarLink()
+            setIsMenu(false)
+          }}
         >
           <FiLink />
           <p>Compartir link</p>

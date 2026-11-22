@@ -24,6 +24,7 @@ import Qr from './Qr.jsx';
 import ApoyarProyecto from './ApoyarProyecto.jsx';
 import Info from './Info.jsx'
 import Error from './Error.jsx';
+import ErrorGeo from './ErrorGeo.jsx';
 
 import { getData } from "../firebase/auth.js"
 
@@ -78,6 +79,7 @@ const Home = () => {
   const [ modoTema, setModoTema ] = useState(config && config.tema);
   const [ isModalGeo, setIsModalGeo ] = useState(config && config.modalGeo)
   const [ isGeo, setIsGeo ] = useState(config && config.geo);
+  const [ isErrorGeo, setIsErrorGeo ] = useState(false);
   const [ isOtrosbanner, setIsOtrosBanner ] = useState(config && config.otrosBanner) 
   const [ isErrorDb, setIsErrorDb ] = useState(false);
   const [ calendario, setCalendario ] = useState(null); 
@@ -248,9 +250,12 @@ useEffect(() => {
       (err) => {
         setUbication(false)
         setError(true)
-        console.log('codigo de error: ', err.code)
-        console.log('mensaje: ', err.message)
-        
+        //console.log('codigo de error: ', err.code)
+        //console.log('mensaje: ', err.message)
+        if(err.code === 1){
+          setIsErrorGeo(true)
+          setIsGeo(false);
+        }
       },
       {
         enableHighAccuracy: true,
@@ -333,7 +338,7 @@ useEffect(() => {
   }, [calendario, day, month, year, horaActual, ubication, lat1, lon1, isEarlyMorning]);
 
   if (error) {
-      console.log("Error geo, No esta activa la funcion en el navegador");
+      //console.log("Error geo, No esta activa la funcion en el navegador");
 
       if(isGeo){
         //console.log('el boton de geo esta activado')
@@ -354,6 +359,9 @@ useEffect(() => {
 
   return (
     <div className="contendor-home">
+      { 
+        isErrorGeo && <ErrorGeo setIsErrorGeo={setIsErrorGeo} />
+      }
       {
         isLoader && <Loader />
       }
