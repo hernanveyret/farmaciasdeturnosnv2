@@ -23,11 +23,11 @@ const Admin = () => {
 
   return () => unsubscribe();
   }, []);
-
+/*
   useEffect(() => {
     if(calendario) console.log(calendario)
   },[calendario])
-   
+*/   
    useEffect(() => {
        onAuthStateChanged(auth, (user) => {
          if (user) {
@@ -98,6 +98,24 @@ const Admin = () => {
       }
     };
 
+const handleSubir = async (e) => {
+  e.preventDefault();
+  if (!archivo) return;
+  console.log('Comenzando la subida...');
+  const reader = new FileReader();
+  reader.onload = async (e) => {    try {
+      const datos = JSON.parse(e.target.result);
+      console.log('JSON leído:', datos);
+      await subirCalendario(datos);
+      console.log('Calendario subido correctamente');
+    } catch (error) {
+      console.error('Error al subir:', error);
+    }
+  };
+
+  reader.readAsText(archivo);
+};
+    /*
     const handleSubir = () => {
       if (!archivo) return;
 
@@ -111,7 +129,7 @@ const Admin = () => {
     
       reader.readAsText(archivo);
     };
-
+*/
     return (
       <div className="contenedor-administrados">
         <header>
